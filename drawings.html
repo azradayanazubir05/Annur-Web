@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawings | Annue Umairah</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ===== DRAWINGS PAGE ===== */
+.drawings-page {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.drawing-carousel {
+  position: relative;
+  display: inline-block;
+}
+
+.drawing-card {
+  position: relative;
+  width: 600px;
+  margin: auto;
+}
+
+.drawing-img {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+
+.drawing-card:hover .drawing-img {
+  transform: scale(1.03);
+}
+
+.overlay-link {
+  position: relative;
+  display: block;
+  text-decoration: none;
+}
+
+.overlay-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(248, 219, 224, 0.8);
+  color: #2a2a2a;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 20px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.overlay-link:hover .overlay-text {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+/* Controls */
+.controls {
+  margin-top: 20px;
+}
+
+.controls button {
+  background: #f8dbe0;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 18px;
+  margin: 0 6px;
+  transition: 0.3s;
+}
+
+.controls button:hover {
+  background: #d8e2b6;
+}
+</style>
+</head>
+<body>
+<header>
+    <div class="brand">
+      <div class="logo">
+        <img src="logoannur.jpg" alt="Annur Umairah Logo">
+      </div>
+<div class="brand-text">
+<h1> WELCOME TO ANNUR UMAIRAH PAGE </h1>
+<p>Diploma of Architecture</p>
+</div>
+</div>
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About Me</a>
+<a href="projects.html">My Projects</a>
+<a href="drawings.html">Drawings</a>
+<a href="contact.html">Contact</a>
+</nav>
+</header>
+
+
+<main class="drawings-page">
+  <h2>Architectural Drawings</h2>
+
+  <!-- Carousel PDF -->
+  <div class="drawing-carousel">
+    <div class="drawing-card">
+      <a href="GREENBUILDING.pdf" target="_blank" class="overlay-link" id="dwg-link">
+        <img src="marina.jpg" alt="Drawing 1" class="drawing-img" id="dwg-display">
+        <span class="overlay-text">Click Here</span>
+      </a>
+    </div>
+
+    <div class="controls">
+      <button onclick="prevDrawing()">◀</button>
+      <button onclick="nextDrawing()">▶</button>
+    </div>
+  </div>
+
+  <!-- Video YouTube -->
+  <h2 style="margin-top:50px;">Video References</h2>
+  <div class="video-gallery">
+    <div class="video-card">
+      <a href="https://youtu.be/vm68qTm4CMA?si=jK7VEgRUFIfhiPGp" target="_blank" class="overlay-link">
+        <img src="vid1.jpg" alt="Video 1" class="drawing-img">
+        <span class="overlay-text">Watch Video</span>
+      </a>
+    </div>
+
+    <div class="video-card">
+      <a href="https://youtu.be/v9UakHcCqQ0?si=T5scbymTWVIvkoeh" target="_blank" class="overlay-link">
+        <img src="vid2.jpg" alt="Video 2" class="drawing-img">
+        <span class="overlay-text">Watch Video</span>
+      </a>
+    </div>
+
+    <div class="video-card">
+      <a href="https://youtu.be/tvypb7EIr60?si=65OqLGjEp6p0LHrW" target="_blank" class="overlay-link">
+        <img src="vid3.jpg" alt="Video 3" class="drawing-img">
+        <span class="overlay-text">Watch Video</span>
+      </a>
+    </div>
+  </div>
+</main>
+
+
+  <footer>
+    <p>📨 <strong>Get in Touch:</strong></p>
+    <p>📧 Email: <a href="aumairahroslan@gmail.com">aumairahroslan@gmail.com</a> | 📞 Phone: <a href="tel:+60142657397‬">+60142657397‬
+<a></p>
+    <p class="credit">© Annue Umairah — Diploma of Architecture Portfolio</p>
+  </footer>
+
+
+
+<script>
+// Array gambar + PDF
+const drawings = [
+  {img:'marina.jpg', pdf:'GREENBUILDING.pdf'},
+  {img:'digitalbook.jpg', pdf:'DIGITALIMAGINGEBOOK.pdf'},
+];
+
+let current = 0;
+
+function nextDrawing() {
+  current = (current + 1) % drawings.length;
+  document.getElementById('dwg-display').src = drawings[current].img;
+  document.getElementById('dwg-link').href = drawings[current].pdf;
+}
+
+function prevDrawing() {
+  current = (current - 1 + drawings.length) % drawings.length;
+  document.getElementById('dwg-display').src = drawings[current].img;
+  document.getElementById('dwg-link').href = drawings[current].pdf;
+}
+</script>
+</body>
+</html>

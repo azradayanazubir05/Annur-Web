@@ -1,0 +1,408 @@
+:root{
+  --cream:#fdf9f3;
+  --olive:#d8e2b6;
+  --pink:#f8dbe0;
+  --peach:#ffd1dc;
+  --dark:#2a2a2a;
+  --white:#fff;
+  --shadow:0 6px 14px rgba(0,0,0,0.05);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif;}
+body{
+  background:var(--cream);
+  color:var(--dark);
+  overflow-x:hidden;
+}
+
+/* ===== HEADER ===== */
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:20px 60px;
+  background:var(--white);
+  box-shadow:var(--shadow);
+  position:sticky;
+  top:0;
+  z-index:100;
+  transition:0.3s;
+}
+
+header:hover{box-shadow:0 8px 20px rgba(0,0,0,0.08);}
+
+.logo img {
+  width: 60px;       /* ubah ikut saiz logo */
+  height: auto;
+  border-radius: 50%;  /* buang kalau tak nak bulat */
+  margin-right: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.logo:hover{transform:rotate(-10deg) scale(1.05);}
+
+.brand{display:flex;align-items:center;gap:14px;}
+.brand-text h1{font-size:20px;font-weight:800;}
+.brand-text p{font-size:12px;color:#777;}
+
+nav a{
+  margin-left:20px;
+  text-decoration:none;
+  color:var(--dark);
+  font-weight:600;
+  transition:0.3s;
+}
+nav a:hover, nav a.active{
+  color:#9a8b7c;
+  transform:scale(1.05);
+}
+
+/* ===== MAIN BUTTONS ===== */
+.btn{
+  display:inline-block;
+  margin-top:20px;
+  padding:12px 20px;
+  background:var(--olive);
+  color:var(--dark);
+  text-decoration:none;
+  border-radius:10px;
+  font-weight:700;
+  box-shadow:var(--shadow);
+  transition:0.3s;
+}
+.btn:hover{
+  background:var(--pink);
+  transform:scale(1.05);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: var(--cream);
+}
+
+footer p {
+  margin: 5px 0;
+  font-size: 14px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  color: #777;
+}
+
+footer a {
+  color: #9a8b7c;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+footer a:hover {
+  color: var(--pink);
+}
+
+footer p.credit {
+  margin-top: 15px;   /* jarak antara contact info & credit */
+  color: #999;
+  font-size: 14px;
+}
+
+
+
+
+/* ===== MAIN LAYOUTS ===== */
+main{padding:60px;max-width:1100px;margin:auto;}
+
+/* ---- HERO SECTION ---- */
+.hero{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:40px;
+  opacity:0;
+  animation:fadeIn 1s forwards;
+}
+.hero-text h2{
+  font-size:36px;
+  font-weight:800;
+  line-height:1.1;
+  margin-bottom:20px; /* tambah jarak bawah tajuk */
+}
+.hero-text p {
+  line-height: 1.6;
+  color: #555;
+}
+
+.hero-img{
+  width:420px;
+  height:420px;
+  object-fit:cover;
+  border-radius:20px;
+  box-shadow:var(--shadow);
+  transform:rotate(-3deg);
+  transition:transform 0.3s;
+}
+.hero-img:hover{transform:rotate(0deg) scale(1.03);}
+
+/* ---- ABOUT SECTION ---- */
+.about-section{
+  display:flex;
+  align-items:center;
+  gap:40px;
+  opacity:0;
+  animation:fadeIn 1s forwards;
+}
+.about-img{
+  width:380px;
+  height:380px;
+  object-fit:cover;
+  border-radius:50%;
+  transform:rotate(-3deg);
+  box-shadow:var(--shadow);
+  transition:transform 0.3s;
+}
+.about-img:hover{transform:rotate(0deg) scale(1.05);}
+.about-text p{
+  margin-top:10px;
+  color:#555;
+  line-height:1.6;
+}
+
+/* ---- PROJECTS GRID ---- */
+.projects-grid {
+  display: flex;
+  flex-direction: column; /* stack vertically */
+  gap: 30px; /* jarak antara setiap kotak */
+  margin-top: 20px;
+}
+
+/* Optional: setiap card boleh expand lebar container */
+.project-card {
+  background: var(--white);
+  padding: 20px 25px;
+  border-radius: 25px;
+  box-shadow: var(--shadow);
+  text-align: left; /* lebih natural untuk vertical */
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+
+.project-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+}
+
+.project-card img {
+  width: 100%;
+  height: auto; /* keep aspect ratio */
+  border-radius: 20px;
+  margin-bottom: 15px;
+}
+
+/* === KHAS UNTUK GAMBAR SEMESTER 1 === */
+.project-card .project-images {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.project-card .project-images img {
+  width: 40%;              /* ubah ikut saiz yang diinginkan (contoh 30%) */
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.project-card .project-images img:hover {
+  transform: scale(1.05);
+}
+
+
+
+/* ---- Drawing Selection ---- */
+.drawing-carousel{text-align:center;}
+.drawing-carousel img{
+  width:80%;
+  max-height:480px;
+  object-fit:contain;
+  border-radius:20px;
+  box-shadow:var(--shadow);
+  transition:opacity 0.5s, transform 0.3s;
+}
+.drawing-carousel img:hover{transform:scale(1.02);}
+.controls{
+  margin-top:20px;
+}
+.controls button{
+  background:var(--pink);
+  border:none;
+  padding:10px 16px;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:18px;
+  margin:0 6px;
+  transition:0.3s;
+}
+.controls button:hover{background:var(--olive)}
+
+/* ===== Youtube link ===== */
+.video-gallery {
+  display: flex;
+  justify-content: space-around; /* penuh satu baris */
+  gap: 20px;
+  flex-wrap: wrap; /* responsive */
+  width: 100%;
+  margin-top: 30px;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.video-card {
+  flex: 1 1 30%; /* 3 kotak sama lebar, responsive */
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.video-card img {
+  width: 100%;
+  height: 200px; /* saiz tetap */
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+
+.video-card:hover img {
+  transform: scale(1.05);
+}
+
+.video-card .overlay-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(248, 219, 224, 0.8);
+  color: #2a2a2a;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.video-card:hover .overlay-text {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+
+/* ---- CONTACT FORM ---- */
+.contact-page {
+  background: linear-gradient(135deg, #fef9f3, #fdf9f3);
+  padding: 80px 20px;
+}
+
+.page-title {
+  text-align: center;
+  font-size: 38px;
+  font-weight: 800;
+  margin-bottom: 60px;
+  color: var(--dark);
+}
+
+.contact-cards {
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  flex-wrap: wrap;
+}
+
+.contact-card {
+  background: var(--white);
+  width: 320px;
+  padding: 50px 40px;
+  border-radius: 40px; /* lebih bulat */
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08), inset 0 -3px 10px rgba(255,255,255,0.3);
+  text-align: center;
+  transition: transform 0.4s, box-shadow 0.4s;
+  cursor: pointer;
+  position: relative;
+}
+
+.contact-card:hover {
+  transform: translateY(-10px) scale(1.05) rotate(-1deg);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.12), inset 0 -3px 10px rgba(255,255,255,0.35);
+}
+
+.contact-card .icon {
+  font-size: 44px;
+  margin-bottom: 18px;
+  display: block;
+  transition: transform 0.3s;
+}
+
+.contact-card:hover .icon {
+  transform: rotate(12deg) scale(1.2);
+}
+
+.contact-card h3 {
+  font-size: 21px;
+  margin-bottom: 12px;
+  color: var(--dark);
+}
+
+.contact-card p {
+  font-size: 16px;
+  color: #555;
+  margin: 0;
+}
+
+.contact-card a {
+  color: #9a8b7c;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.contact-card a:hover {
+  color: var(--pink);
+}
+
+/* Extra info hidden by default */
+.contact-card .extra-info {
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  margin-top: 15px;
+  transition: all 0.4s ease;
+}
+
+/* Show extra info when card expanded */
+.contact-card.expanded .extra-info {
+  opacity: 1;
+  max-height: 200px;
+}
+
+
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn{
+  to{opacity:1;}
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  header{flex-direction:column;gap:10px;padding:20px;}
+  nav a{margin:0 10px;}
+  main{padding:40px 20px;}
+  .hero,.about-section{flex-direction:column;text-align:center;}
+  .hero-img,.about-img{width:90%;height:auto;}
+}
